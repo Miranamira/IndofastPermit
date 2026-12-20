@@ -1,0 +1,152 @@
+@import "tailwindcss";
+
+@layer base {
+  html,
+  body,
+  #root {
+    margin: 0;
+    padding: 0;
+    width: 100%;
+    min-height: 100%;
+    font-family: 'Inter', sans-serif;
+  }
+}
+
+.font-display {
+  font-family: 'Anton', sans-serif;
+}
+
+.grain-overlay {
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)' opacity='0.08'/%3E%3C/svg%3E");
+  background-size: 200px 200px;
+  background-repeat: repeat;
+}
+
+.nav-circle-btn {
+  transition: transform 150ms cubic-bezier(0.4, 0, 0.2, 1), background-color 150ms cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.nav-circle-btn:hover {
+  transform: scale(1.08);
+  background-color: rgba(255, 255, 255, 0.12);
+}
+
+.nav-circle-btn:active {
+  transform: scale(0.98);
+}
+
+.discover-link {
+  opacity: 0.95;
+  transition: opacity 200ms cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.discover-link:hover {
+  opacity: 1;
+}
+
+/* Soft horizontal feather to dissolve cropped shoulders/arms cleanly into the hero background */
+.cutout-fade-center {
+  -webkit-mask-image: linear-gradient(
+    to right,
+    transparent 0%,
+    rgba(0, 0, 0, 0.85) 4%,
+    #000 9%,
+    #000 91%,
+    rgba(0, 0, 0, 0.85) 96%,
+    transparent 100%
+  );
+  mask-image: linear-gradient(
+    to right,
+    transparent 0%,
+    rgba(0, 0, 0, 0.85) 4%,
+    #000 9%,
+    #000 91%,
+    rgba(0, 0, 0, 0.85) 96%,
+    transparent 100%
+  );
+}
+
+.cutout-fade-side {
+  -webkit-mask-image: radial-gradient(
+    ellipse 88% 92% at 50% 62%,
+    #000 58%,
+    rgba(0, 0, 0, 0.65) 78%,
+    transparent 100%
+  );
+  mask-image: radial-gradient(
+    ellipse 88% 92% at 50% 62%,
+    #000 58%,
+    rgba(0, 0, 0, 0.65) 78%,
+    transparent 100%
+  );
+}
+
+.hero-text-shadow {
+  text-shadow: 0 2px 14px rgba(0, 0, 0, 0.28), 0 1px 3px rgba(0, 0, 0, 0.24);
+}
+
+.hero-text-shadow-lg {
+  text-shadow: 0 4px 20px rgba(0, 0, 0, 0.24), 0 1px 4px rgba(0, 0, 0, 0.2);
+}
+
+@keyframes copyFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.copy-animate {
+  animation: copyFadeIn 480ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.editable-field {
+  border-radius: 6px;
+  outline: 1.5px dashed rgba(255, 255, 255, 0.45);
+  outline-offset: 4px;
+  transition: outline-color 140ms ease, background-color 140ms ease;
+}
+
+.editable-field:hover {
+  outline-color: rgba(255, 255, 255, 0.9);
+  background-color: rgba(255, 255, 255, 0.08);
+}
+
+.editable-field:focus {
+  outline: 2px solid #ffffff;
+  outline-offset: 4px;
+  background-color: rgba(0, 0, 0, 0.14);
+}
+
+.editable-dark {
+  outline-color: rgba(24, 24, 27, 0.25);
+}
+
+.editable-dark:hover {
+  outline-color: rgba(24, 24, 27, 0.65);
+  background-color: rgba(24, 24, 27, 0.04);
+}
+
+.editable-dark:focus {
+  outline: 2px solid #18181b;
+  background-color: rgba(24, 24, 27, 0.05);
+}
+
+.draggable-block {
+  outline: 1px dashed rgba(255, 255, 255, 0.22);
+  outline-offset: 8px;
+  border-radius: 10px;
+}
+
+.draggable-block:hover,
+.draggable-block.is-dragging {
+  outline-color: rgba(255, 255, 255, 0.78);
+}
+
+.draggable-block.is-dragging {
+  z-index: 80 !important;
+}
